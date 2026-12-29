@@ -1,0 +1,5 @@
+# How the Python code is laid out. To tidy up: black server tools
+[tool.black]
+line-length = 110
+target-version = ["py38"]
+skip-string-normalization = true

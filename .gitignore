@@ -1,0 +1,24 @@
+# data: games, movies, covers, logs and built packages (never in git)
+/data/*
+!/data/README.txt
+# in case someone keeps them elsewhere, for example in the old folder used up to 1.40
+/dane/
+*.mkv
+*.mp4
+*.avi
+
+# build tools: too big for git, they are in the "tools" release on GitHub
+/tools/local/
+
+# what the build produces
+build-*/
+*.pkg
+*.bin
+!/server/rescue.bin
+!/server/listen.bin
+*.o
+param.sfo
+/apps/store/include/*_bin.h
+/apps/store/include/applist.h
+__pycache__/
+*.pyc

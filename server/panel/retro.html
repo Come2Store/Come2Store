@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Part of Come2Store, Copyright (C) 2026 Come2play, GPL v3. Look: retro.css, code: retro.js -->
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0d10" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Come2Retro" />
+    <title>Come2Retro</title>
+    <script src="lang.js"></script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a2ff3c'/%3E%3Cpath d='M11 11v10M6 16h10M22 13v.1M25 18v.1' fill='none' stroke='%230d0d10' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="retro.css" />
+  </head>
+  <body class="wide">
+    <header class="topbar">
+      <div class="wrap">
+        <a class="wordmark" href="/">COME2<span>RETRO</span></a
+        ><span class="link" id="link" role="status">Looking for PS4</span>
+      </div>
+    </header>
+    <nav class="family" aria-label="Come2">
+      <div class="wrap">
+        <a href="/">Store</a><a href="/start">Start</a><a href="/control">Control</a><a href="/files">Files</a
+        ><a href="/retro" aria-current="page">Retro</a>
+      </div>
+    </nav>
+    <main class="wrap">
+      <section id="jobsBox" hidden>
+        <h2>In progress <button id="jobsClear">Clear</button></h2>
+        <ul id="jobs"></ul>
+      </section>
+      <h1>Old consoles</h1>
+      <p class="lead">
+        Add copies of your own games and they go to the right emulator on the PS4. On the PC they are kept in
+        <b>data/retro</b>, so you can also just copy them there.
+      </p>
+      <div id="full"></div>
+      <section class="sys" id="saves">
+        <h2>Game saves</h2>
+        <p class="how">
+          <span id="savesT">Saves from Dolphin and RetroArch are backed up to the PC, in the data/saves folder.</span>
+        </p>
+        <button class="ghost" id="savesGo" style="margin-top: 14px; padding: 0 20px">Back up saves</button>
+      </section>
+      <section class="sys" id="rest" hidden>
+        <h2>Add your first game</h2>
+        <div class="empty" id="none"></div>
+      </section>
+    </main>
+    <input type="file" id="file" multiple hidden />
+    <div class="toast" id="toast" role="alert" hidden></div>
+    <script src="shared.js"></script>
+    <script src="retro.js"></script>
+  </body>
+</html>

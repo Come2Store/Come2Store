@@ -1,0 +1,18 @@
+# How the C code is laid out. To tidy up a file: clang-format -i apps/store/src/start.c
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 110
+DerivePointerAlignment: false
+PointerAlignment: Left
+SortIncludes: Never
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+AllowShortEnumsOnASingleLine: true
+SpacesBeforeTrailingComments: 1
+ReflowComments: true
+BreakStringLiterals: false
+IncludeBlocks: Preserve
+AlignArrayOfStructures: None
+MaxEmptyLinesToKeep: 1
+SeparateDefinitionBlocks: Always

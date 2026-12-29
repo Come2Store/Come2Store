@@ -1,0 +1,32 @@
+# Makes a release on GitHub when a tag arrives, e.g. v1.35. RELEASE.bat (tools/release.py) sends the tag.
+# The PS4 packages come from the "packages" branch, so exactly the ones tested on the console.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest discover -s server/tests
+      - name: Packages from the packages branch
+        run: |
+          git fetch -q --depth 1 origin packages
+          mkdir -p data/pkg/Media
+          git show FETCH_HEAD:Come2Store.pkg > data/Come2Store.pkg
+          git show FETCH_HEAD:Come2Watch.pkg > data/pkg/Media/Come2Watch.pkg
+      - run: python3 tools/release.py --package
+      - name: Description from "what's new"
+        run: |
+          grep -q "^VERSION *:= *0*${GITHUB_REF_NAME#v}$" apps/store/Makefile || { echo "::error::Tag $GITHUB_REF_NAME does not match the version in the Makefile"; exit 1; }
+          python3 tools/release.py --desc > desc.md
+          cat desc.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd tools/local/release
+          gh release create "$GITHUB_REF_NAME" Come2Store.zip Come2Store.pkg Come2Watch.pkg phone.sh --verify-tag --title "Come2Store ${GITHUB_REF_NAME#v}" --notes-file ../../../desc.md

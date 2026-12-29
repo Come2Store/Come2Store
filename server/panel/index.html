@@ -1,0 +1,541 @@
+<!doctype html>
+<!-- Part of Come2Store, Copyright (C) 2026 Come2play, GPL v3. Look: index.css, code: index.js -->
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0d10" />
+    <title>Come2Store</title>
+    <script src="lang.js"></script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a2ff3c'/%3E%3Cpath d='M16 7v12m-5-5 5 5 5-5M8 24h16' fill='none' stroke='%230d0d10' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="wave" viewBox="1.5 -2.1 29 25.4" fill="none">
+        <g transform="translate(0 -0.3)">
+          <path
+            class="sk"
+            d="M11.76 23.75c-.45-.09-.71-.34-.77-.75c-.05-.3 .02-2.7 .08-2.98c.05-.22 .13-1.15 .11-1.18c-.19-.19-.72 2.11-.79 3.42c-.09 1.9-2.55 1.86-2.82-.04c-.07-.5-.07-1.07 0-1.68c.43-3.61 2.44-6.54 5.03-7.31c.1-.03 .37-.11 .61-.18c.71-.21 4.14-.23 4.97-.01c.35 .09 .88 .24 1.02 .3c1.3 .5 3.62-1.05 3.88-2.61c.21-1.22 .28-1.45 .5-1.68c.21-.22 .35-.21 .42 .03c.08 .3 .16 .28 .3-.06c.84-2.18 3.44-1.2 2.93 1.1c-.65 2.92-2.11 5.14-4.13 6.3c-.6 .35-.85 .45-1.86 .77c-.48 .15-.51 .33-.32 1.88c.1 .84 .12 3.74 .03 3.99c-.1 .25-.34 .51-.6 .62c-.21 .1-8.15 .17-8.59 .08z"
+            fill="#A2FF3C"
+            fill-rule="evenodd"
+          ></path>
+          <g transform="translate(6.4 -1) scale(0.3)">
+            <circle class="sk" cx="32" cy="30" r="14" fill="#A2FF3C" stroke-width="0" paint-order="stroke"></circle>
+            <g>
+              <g style="fill: var(--bg); stroke: var(--bg)" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 31a19 19 0 0 1 38 0" stroke-width="8" fill="none"></path>
+                <rect x="8.5" y="24" width="9.5" height="15" rx="4.5" stroke-width="4.8"></rect>
+                <rect x="46" y="24" width="9.5" height="15" rx="4.5" stroke-width="4.8"></rect>
+              </g>
+              <g stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 31a19 19 0 0 1 38 0" stroke-width="3.2" fill="none" stroke="#F4F4F1"></path>
+                <rect
+                  x="8.5"
+                  y="24"
+                  width="9.5"
+                  height="15"
+                  rx="4.5"
+                  stroke-width="0"
+                  fill="#F4F4F1"
+                  stroke="#F4F4F1"
+                ></rect>
+                <rect
+                  x="46"
+                  y="24"
+                  width="9.5"
+                  height="15"
+                  rx="4.5"
+                  stroke-width="0"
+                  fill="#F4F4F1"
+                  stroke="#F4F4F1"
+                ></rect>
+              </g>
+            </g>
+          </g>
+        </g>
+      </symbol>
+      <symbol id="coffee" viewBox="1.5 -2.1 29 25.4" fill="none">
+        <g transform="translate(0 0.8)">
+          <path
+            class="sk"
+            d="M11.14 22.66c-1-.18-1.61-.98-1.72-2.26c-.43-4.96 1.86-7.95 5.91-7.75c.4 .02 .97 .03 1.26 .01c.76-.03 1.11 .02 1.86 .27c.76 .26 1.74 1.02 1.69 1.31c-.05 .32-.09 .35-.6 .46c-.31 .07-.56 .16-1.02 .38c-.43 .2-.53 .25-1.19 .53c-.34 .15-.85 .38-1.14 .52c-.29 .14-.54 .26-.55 .26c-.19 0-1.25 .62-1.36 .8c-.36 .59 .12 .52 1.88-.26c.31-.14 .63-.28 .72-.32c.37-.15 1.41-.62 1.73-.77c2.23-1.11 4.1 .84 2.57 2.67c-.21 .25-.32 .33-.93 .73c-.47 .3-1.92 1.16-1.97 1.16c-.01 0-.22 .11-.46 .25c-1.3 .73-2.11 1.15-2.58 1.31c-.19 .07-.36 .13-.38 .15c-.02 .01-.15 .06-.28 .11c-.13 .05-.38 .15-.54 .23c-.5 .25-2.05 .35-2.91 .2zM23.43 19.54c-1.01-.31-1.53-.8-1.32-1.26c.19-.41 .21-.49 .25-.79c.14-1.04-.35-2.02-1.19-2.4c-.28-.12-.33-.24-.17-.37c.05-.04 .16-.2 .25-.37c.31-.58 .1-.54 3.17-.54c2.79 0 2.78 0 3.02 .17c.38 .29 .49 2.58 .17 3.49c-.58 1.63-2.48 2.57-4.17 2.05zM15.49 22.7c-.03-.08 .01-.12 .23-.2c.48-.18 2.35-1.12 3.09-1.55c1.34-.78 1.68-.98 1.71-.98c.01 0 .12-.06 .24-.13c.33-.2 .45-.03 .57 .78c.17 1.23-.06 1.92-.7 2.06c-.29 .07-5.11 .08-5.14 .01z"
+            fill="#7cc4ff"
+            fill-rule="evenodd"
+          ></path>
+          <g transform="translate(6.4 -1) scale(0.3)">
+            <circle class="sk" cx="32" cy="30" r="14" fill="#7cc4ff" stroke-width="0" paint-order="stroke"></circle>
+            <g>
+              <g style="fill: var(--bg); stroke: var(--bg)" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M21.5 16.5L20 6.5l6.2 4.8L32 4l5.8 7.3L44 6.5l-1.5 10z"
+                  stroke-width="4.8"
+                  stroke-linejoin="round"
+                ></path>
+                <circle cx="20" cy="6" r="1.8" stroke-width="4.8"></circle>
+                <circle cx="32" cy="3.6" r="1.8" stroke-width="4.8"></circle>
+                <circle cx="44" cy="6" r="1.8" stroke-width="4.8"></circle>
+              </g>
+              <g stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M21.5 16.5L20 6.5l6.2 4.8L32 4l5.8 7.3L44 6.5l-1.5 10z"
+                  stroke-width="0"
+                  stroke-linejoin="round"
+                  fill="#FFC83D"
+                  stroke="#FFC83D"
+                ></path>
+                <circle cx="20" cy="6" r="1.8" stroke-width="0" fill="#FFC83D" stroke="#FFC83D"></circle>
+                <circle cx="32" cy="3.6" r="1.8" stroke-width="0" fill="#FFC83D" stroke="#FFC83D"></circle>
+                <circle cx="44" cy="6" r="1.8" stroke-width="0" fill="#FFC83D" stroke="#FFC83D"></circle>
+              </g>
+            </g>
+          </g>
+          <path
+            class="lv-mark"
+            d="M24.83 12.42c-.23-.18-.26-.43-.09-.77c.25-.54 .19-.76-.39-1.32c-.64-.63-.82-1.18-.56-1.75c.42-.93 1.18-.82 .97 .14c-.09 .42-.05 .51 .46 1.01c.81 .79 .88 1.5 .21 2.39c-.27 .36-.43 .44-.6 .3zM23.32 12.49c-.1-.07-.16-.16-.27-.44c-.08-.19-.16-.38-.19-.41c-.45-.5-.1-1.76 .38-1.36c.11 .09 .18 .21 .47 .74c.39 .72 .1 1.8-.39 1.46z"
+            transform="translate(1.6 -.6)"
+            fill="#7cc4ff"
+            fill-rule="evenodd"
+            stroke="#0d0d10"
+            stroke-width="1.2"
+            paint-order="stroke"
+          ></path>
+        </g>
+      </symbol>
+      <symbol id="standing" viewBox="1.5 -2.1 29 25.4" fill="none">
+        <g transform="translate(0 -0.9)">
+          <path
+            class="sk"
+            d="M11.4 24.23c-.44-.29-.49-.81-.32-3.32c.09-1.43 .1-2.04 .01-2.04c-.09 0-.37 .97-.44 1.53c-.01 .1-.05 .32-.08 .48c-.07 .34-.15 1.27-.15 1.76c0 1.09-.38 1.58-1.24 1.64c-.64 .04-1.15-.3-1.41-.95c-.23-.59-.13-3.07 .17-4.16c.61-2.21 1.69-4.03 2.83-4.79c.51-.34 .66-.44 .99-.6c1.11-.57 1.4-.61 3.8-.64c2.48-.02 2.67-.01 3.7 .33c1.01 .33 2.25 1.28 2.95 2.28c.56 .78 1.37 2.61 1.48 3.34c.01 .09 .05 .25 .08 .36c.18 .59 .28 3.06 .15 3.66c-.42 1.86-2.67 1.5-2.68-.44c0-.6-.1-1.78-.16-2.03c-.02-.09-.04-.23-.04-.31c0-.19-.29-1.39-.37-1.51c-.17-.27-.19 .32-.07 1.46c.23 2.12 .09 3.74-.36 3.96c-.4 .2-8.55 .2-8.84 0z"
+            fill="#ffb07a"
+            fill-rule="evenodd"
+          ></path>
+          <g transform="translate(6.4 -1) scale(0.3)">
+            <circle class="sk" cx="32" cy="30" r="14" fill="#ffb07a" stroke-width="0" paint-order="stroke"></circle>
+            <g></g>
+          </g>
+        </g>
+      </symbol>
+      <symbol id="hooray" viewBox="1.5 -2.1 29 25.4" fill="none">
+        <g transform="translate(0 -0.6)">
+          <path
+            class="sk"
+            d="M11.41 24.03c-.38-.18-.58-.47-.62-.9c-.02-.3 .05-3.51 .12-4.93c.06-1.42 .08-1.36-.73-2.21c-1.15-1.19-1.65-1.79-2.59-3.07c-.27-.37-.53-.72-.57-.77c-.73-.98-2-3.4-2.27-4.33c-.66-2.26 1.82-3.18 2.95-1.09c.33 .62 .99 1.75 1.23 2.13c.05 .08 .14 .22 .21 .32c.71 1.09 1.8 2.31 2.7 3.03c1.24 .97 .87 .89 4.13 .88c2.7-.01 2.7-.01 2.99-.14c1.11-.46 2.66-2.01 4-3.99c.84-1.25 .95-1.43 1.19-1.87c.63-1.2 1.1-1.57 1.92-1.51c.59 .04 .91 .26 1.17 .79c.44 .9 .02 2.17-1.53 4.63c-.41 .65-.49 .78-1.09 1.63c-.57 .81-1.84 2.28-2.91 3.37c-.79 .8-.77 .72-.6 4.28c.16 3.34 .11 3.62-.68 3.79c-.48 .1-8.8 .05-9.02-.05z"
+            fill="#c7a6ff"
+            fill-rule="evenodd"
+          ></path>
+          <g transform="translate(6.4 -1) scale(0.3)">
+            <g style="fill: var(--bg); stroke: var(--bg)" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18.5 23L19 7l9 8z" stroke-width="4.8" stroke-linejoin="round"></path>
+              <path d="M45.5 23L45 7l-9 8z" stroke-width="4.8" stroke-linejoin="round"></path>
+            </g>
+            <g stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M18.5 23L19 7l9 8z"
+                stroke-width="0"
+                stroke-linejoin="round"
+                fill="#F4F4F1"
+                stroke="#F4F4F1"
+              ></path>
+              <path
+                d="M45.5 23L45 7l-9 8z"
+                stroke-width="0"
+                stroke-linejoin="round"
+                fill="#F4F4F1"
+                stroke="#F4F4F1"
+              ></path>
+            </g>
+            <circle
+              class="sk"
+              cx="32"
+              cy="30"
+              r="14"
+              fill="#c7a6ff"
+              style="stroke: var(--bg)"
+              stroke-width="4.8"
+              paint-order="stroke"
+            ></circle>
+            <g></g>
+          </g>
+        </g>
+      </symbol>
+      <symbol id="thinking" viewBox="1.5 -2.1 29 25.4" fill="none">
+        <g transform="translate(0 2.6)">
+          <path
+            class="sk"
+            d="M14.22 20.9c-.61-.02-.62 0 .17-.79c.84-.84 1.23-1.33 1.85-2.32c.17-.27 .36-.56 .42-.65c.31-.44 .92-1.52 1.04-1.85c.24-.64 .27-.83 .25-1.21c-.02-.41-.03-.39 .31-.75c.07-.08 .18-.24 .23-.35c.13-.29 .16-.31 .41-.23c1.04 .34 1.97 1.07 2.67 2.1c.27 .4 .32 .48 .48 .84c.55 1.24 .83 2.98 .6 3.75c-.03 .09-.07 .23-.09 .32c-.15 .54-.75 1.02-1.39 1.11c-.16 .02-6.45 .05-6.94 .03z"
+            fill="#7cc4ff"
+            fill-rule="evenodd"
+          ></path>
+          <g transform="translate(6.4 -1) scale(0.3)">
+            <circle class="sk" cx="32" cy="30" r="14" fill="#7cc4ff" stroke-width="0" paint-order="stroke"></circle>
+            <g>
+              <g style="fill: var(--bg); stroke: var(--bg)" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 27a15 16 0 0 1 30 0z" stroke-width="4.8" stroke-linejoin="round"></path>
+                <rect x="15.5" y="22" width="33" height="7" rx="3.5" stroke-width="4.8"></rect>
+                <circle cx="32" cy="9" r="5" stroke-width="4.8"></circle>
+              </g>
+              <g stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M17 27a15 16 0 0 1 30 0z"
+                  stroke-width="0"
+                  stroke-linejoin="round"
+                  fill="#FF6B6B"
+                  stroke="#FF6B6B"
+                ></path>
+                <rect
+                  x="15.5"
+                  y="22"
+                  width="33"
+                  height="7"
+                  rx="3.5"
+                  stroke-width="0"
+                  fill="#FF6B6B"
+                  stroke="#FF6B6B"
+                ></rect>
+                <circle cx="32" cy="9" r="5" stroke-width="0" fill="#FF6B6B" stroke="#FF6B6B"></circle>
+              </g>
+            </g>
+          </g>
+          <path
+            d="M10.59 20.64c-2.56-1.01-2.27-4.63 .64-8.01c1.3-1.51 2.17-.97 1.76 1.09c-.25 1.27-.11 1.3 .75 .16c.88-1.15 3.17-2.33 3.88-2.01c.49 .22 .5 .67 .03 1.22c-.39 .45-.39 .47-.34 .86c.06 .48-.04 .88-.35 1.41c-2.2 3.69-3.19 4.81-4.64 5.29c-.47 .15-1.35 .15-1.74 0z"
+            fill="#0d0d10"
+            stroke="#0d0d10"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+          ></path>
+          <path
+            class="sk"
+            d="M10.59 20.64c-2.56-1.01-2.27-4.63 .64-8.01c1.3-1.51 2.17-.97 1.76 1.09c-.25 1.27-.11 1.3 .75 .16c.88-1.15 3.17-2.33 3.88-2.01c.49 .22 .5 .67 .03 1.22c-.39 .45-.39 .47-.34 .86c.06 .48-.04 .88-.35 1.41c-2.2 3.69-3.19 4.81-4.64 5.29c-.47 .15-1.35 .15-1.74 0z"
+            fill="#7cc4ff"
+          ></path>
+          <path
+            class="lv-mark"
+            d="M22.4 6.21c-.65-.33-.29-1.45 .64-1.98c.75-.43 .89-1.21 .28-1.57c-.51-.3-1.21-.05-1.37 .5c-.23 .8-1.17 .64-1.13-.19c.08-1.57 2.64-2.18 3.69-.87c.69 .86 .47 2.2-.47 2.82c-.48 .32-.57 .38-.65 .48c-.05 .06-.11 .21-.14 .32c-.09 .35-.12 .4-.29 .48c-.2 .1-.36 .09-.56-.01zM22.42 8.11c-.3-.1-.48-.42-.44-.75c.08-.6 1.03-.72 1.29-.16c.25 .56-.27 1.11-.85 .91z"
+            transform="translate(1.6 -.6)"
+            fill="#7cc4ff"
+            fill-rule="evenodd"
+            stroke="#0d0d10"
+            stroke-width="1.2"
+            paint-order="stroke"
+          ></path>
+        </g>
+      </symbol>
+      <symbol id="g3" viewBox="3.5 3.3 25 20" fill="none">
+        <g class="grade-person" fill="#a2ff3c">
+          <path d="M10.7 34V16.4c0-2.3 1.5-3.7 3.9-3.7h2.8c2.4 0 3.9 1.4 3.9 3.7V34z"></path>
+          <circle cx="16" cy="8" r="4.2"></circle>
+          <path
+            d="M21.4 14.2a.85.85 0 0 1 1.65-.3c.45 1.5 1.25 2.7 1.65 4.1.4 1.3-.3 2.2-1.5 2.2h-2.4c-.7 0-1.2-.4-1.1-1.1-.4-.3-.5-.8-.2-1.2-.4-.4-.4-1 0-1.3 0-.7.5-1.15 1.2-1.15h.9c-.1-.45-.25-.85-.2-1.25z"
+            fill="#0d0d10"
+            stroke="#0d0d10"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+          ></path>
+          <path
+            d="M21.4 14.2a.85.85 0 0 1 1.65-.3c.45 1.5 1.25 2.7 1.65 4.1.4 1.3-.3 2.2-1.5 2.2h-2.4c-.7 0-1.2-.4-1.1-1.1-.4-.3-.5-.8-.2-1.2-.4-.4-.4-1 0-1.3 0-.7.5-1.15 1.2-1.15h.9c-.1-.45-.25-.85-.2-1.25z"
+          ></path>
+          <g transform="matrix(-1 0 0 1 32 0)">
+            <path
+              d="M21.4 14.2a.85.85 0 0 1 1.65-.3c.45 1.5 1.25 2.7 1.65 4.1.4 1.3-.3 2.2-1.5 2.2h-2.4c-.7 0-1.2-.4-1.1-1.1-.4-.3-.5-.8-.2-1.2-.4-.4-.4-1 0-1.3 0-.7.5-1.15 1.2-1.15h.9c-.1-.45-.25-.85-.2-1.25z"
+              fill="#0d0d10"
+              stroke="#0d0d10"
+              stroke-width="1.4"
+              stroke-linejoin="round"
+            ></path>
+            <path
+              d="M21.4 14.2a.85.85 0 0 1 1.65-.3c.45 1.5 1.25 2.7 1.65 4.1.4 1.3-.3 2.2-1.5 2.2h-2.4c-.7 0-1.2-.4-1.1-1.1-.4-.3-.5-.8-.2-1.2-.4-.4-.4-1 0-1.3 0-.7.5-1.15 1.2-1.15h.9c-.1-.45-.25-.85-.2-1.25z"
+            ></path>
+          </g>
+        </g>
+      </symbol>
+      <symbol id="g2" viewBox="3.5 3.3 25 20" fill="none">
+        <g class="grade-person" fill="#ffd93d">
+          <path
+            d="M8.8 22.2C8.8 16.5 11.4 12.7 16 12.7s7.2 3.8 7.2 9.5a1.1 1.1 0 0 1-2.2 0c0-1.7-.2-3-.7-4.2.1 1.7.2 3.4.2 5.3h-9c0-1.9.1-3.6.2-5.3-.5 1.2-.7 2.5-.7 4.2a1.1 1.1 0 0 1-2.2 0z"
+          ></path>
+          <circle cx="16" cy="8" r="4.2"></circle>
+        </g>
+      </symbol>
+      <symbol id="g1" viewBox="3.5 3.3 25 20" fill="none">
+        <g class="grade-person" fill="#ff7b7b">
+          <path d="M13 23.3l2-8.3c.3-.1.7-.1 1-.1 4 0 6.7 2.7 6.7 7a1.4 1.4 0 0 1-1.4 1.4z"></path>
+          <circle cx="16" cy="10.2" r="4.2"></circle>
+          <path
+            d="M12.2 14.2c.6-.2 1 .3.9 1l-.2 2.1c.5-.6 1-1.2 1.5-1.7.9-.9 1.8-1.4 2.8-1.5.8 0 1.2.7.7 1.4l-.6.6c.1.6 0 1.1-.3 1.7-1 1.8-2 3.2-3.3 4.5-.7.7-1.4 1-2.3 1-1.6 0-2.6-1.2-2.6-3 0-2.3 1.3-4.6 3.4-6.1z"
+            fill="#0d0d10"
+            stroke="#0d0d10"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+          ></path>
+          <path
+            d="M12.2 14.2c.6-.2 1 .3.9 1l-.2 2.1c.5-.6 1-1.2 1.5-1.7.9-.9 1.8-1.4 2.8-1.5.8 0 1.2.7.7 1.4l-.6.6c.1.6 0 1.1-.3 1.7-1 1.8-2 3.2-3.3 4.5-.7.7-1.4 1-2.3 1-1.6 0-2.6-1.2-2.6-3 0-2.3 1.3-4.6 3.4-6.1z"
+          ></path>
+          <path
+            d="M21.4 5.5c.1-.8.7-1.25 1.5-1.25.9 0 1.5.65 1.5 1.45 0 1.2-1.7 1.3-1.7 2.4"
+            stroke="#ff7b7b"
+            stroke-width="1.15"
+            stroke-linecap="round"
+            fill="none"
+          ></path>
+          <circle cx="22.7" cy="10" r=".75"></circle>
+        </g>
+      </symbol>
+      <symbol id="people" viewBox="0 0 24 24" fill="currentColor">
+        <g opacity=".5">
+          <circle cx="16.800" cy="7.600" r="3.700"></circle>
+          <path d="M16.200 13c3.900 0 6.300 2.900 6.300 8h-5c0-3.200-.9-5.900-2.600-7.800q.6-.2 1.300-.2z"></path>
+        </g>
+        <circle cx="8.700" cy="7" r="4.300"></circle>
+        <path d="M1.500 21c0-5.400 2.700-8.300 7.200-8.300s7.200 2.900 7.200 8.300z"></path>
+      </symbol>
+      <symbol
+        id="search"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+      >
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="M15.5 15.5L21 21" />
+      </symbol>
+      <symbol
+        id="pad"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M8 7h8a5.500 5.500 0 0 1 5.400 4.600l.6 3.700a2.400 2.400 0 0 1-4.200 1.900L16 15H8l-1.800 2.200A2.400 2.400 0 0 1 2 15.300l.6-3.700A5.500 5.500 0 0 1 8 7zM8.500 9.700v3M7 11.200h3M15.500 11.200h.01"
+        ></path>
+      </symbol>
+      <symbol
+        id="x"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M6 6l12 12M18 6L6 18" />
+      </symbol>
+      <symbol
+        id="up"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 16V5M7 9.500l5-5 5 5M5 20h14" />
+      </symbol>
+      <symbol
+        id="idea"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M9.500 18h5M10.500 21h3M8.500 14.500a6 6 0 1 1 7 0c-.7.6-1 1.200-1 2h-5c0-.8-.3-1.400-1-2z" />
+      </symbol>
+    </svg>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="wordmark" href="/">COME2<span>STORE</span></a>
+        <div class="topbar-end">
+          <div class="find" id="find">
+            <input
+              id="q"
+              type="search"
+              aria-label="Search the store"
+              placeholder="What are you looking for?"
+              tabindex="-1"
+              autocomplete="off"
+            /><button class="round" id="findBtn" aria-label="Search" title="Search">
+              <svg width="18" height="18"><use href="#search" /></svg>
+            </button>
+          </div>
+          <button class="round" id="qrBtn" aria-label="Phone remote, QR code" title="Phone remote">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="7" y="2" width="10" height="20" rx="3" />
+              <path d="M11 18h2" />
+            </svg>
+          </button>
+          <span class="round off" id="ps4" role="img" aria-label="PS4 is not responding" title="PS4 is not responding"
+            ><svg width="20" height="20"><use href="#pad" /></svg
+          ></span>
+        </div>
+      </div>
+    </header>
+    <nav class="family" aria-label="Come2">
+      <div class="wrap">
+        <a href="/" aria-current="page">Store</a><a href="/start">Start</a><a href="/control">Control</a
+        ><a href="/files">Files</a><a href="/retro">Retro</a>
+      </div>
+    </nav>
+    <main class="wrap">
+      <header class="head" id="head">
+        <div>
+          <h1 id="title">Your store</h1>
+          <p id="lead">Drop a package here and it will be on your PS4 in a moment.</p>
+          <div class="start">
+            <button class="cta" id="pick">Add a package</button>
+            <form class="link" id="link">
+              <input
+                id="url"
+                inputmode="url"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                aria-label="Package link"
+                placeholder="or paste a link"
+              /><button>Add</button>
+            </form>
+          </div>
+        </div>
+        <div class="crew" aria-hidden="true">
+          <svg width="92" height="81"><use href="#wave" /></svg><svg width="92" height="81"><use href="#coffee" /></svg
+          ><svg width="92" height="81"><use href="#standing" /></svg>
+        </div>
+      </header>
+      <input type="file" id="file" multiple hidden />
+      <div class="jobs" id="jobs" aria-live="polite" hidden></div>
+      <nav class="tabs" id="tabs" aria-label="Categories"></nav>
+      <section class="grid" id="grid" aria-label="Store items"></section>
+      <section class="say" id="say" hidden></section>
+      <section id="con" hidden>
+        <h2 class="group-head">Console</h2>
+        <p class="disk-note">
+          Is an app frozen? You can close it from here. This needs Come2Rescue running in the background. Start it on
+          the PS4: GoldHEN, Utilities, Payloader LaunchPad. Press Square to add it to AutoRun.
+        </p>
+        <div class="con-end">
+          <button class="ghost" id="conTry">Check connection</button
+          ><button class="ghost" id="conKill">Close the frozen app</button>
+        </div>
+        <p class="con-say" id="conSay" role="status" hidden></p>
+        <div id="own" hidden>
+          <h3>New version of Come2Store</h3>
+          <p class="disk-note">
+            Open Come2Store on the console and it will update itself. If your version is older than 1.18, send the new
+            one from here. FTP must be on in GoldHEN.
+          </p>
+          <div class="con-end"><button class="ghost" id="ownSend"></button></div>
+          <p class="con-say" id="ownSay" role="status" hidden></p>
+        </div>
+        <div id="logs" hidden>
+          <h3>PS4 logs</h3>
+          <ul class="rows" id="logList"></ul>
+        </div>
+      </section>
+      <section id="skip" hidden>
+        <h2 class="group-head">Not added to the store</h2>
+        <ul class="rows" id="skipList"></ul>
+      </section>
+      <section id="disk" hidden>
+        <h2 class="group-head">Files on the PC</h2>
+        <p class="disk-note" id="diskNote"></p>
+        <ul class="rows" id="diskList"></ul>
+      </section>
+      <section id="phone" hidden>
+        <h2 class="group-head">Without a PC</h2>
+        <p class="disk-note">
+          The server can run on an Android phone. Install the
+          <a href="https://f-droid.org/packages/com.termux/" target="_blank" rel="noopener">Termux</a> app on it, open
+          it and paste this line. You only need the PC for this step.
+        </p>
+        <p class="cmd"><code id="phoneCmd" translate="no"></code></p>
+        <div class="con-end"><button class="ghost" id="phoneCopy">Copy the line</button></div>
+      </section>
+      <section id="tips" hidden>
+        <h2 class="group-head">Not sure what to add?</h2>
+        <ul class="rows" id="tipList"></ul>
+      </section>
+    </main>
+    <dialog id="qrBox" aria-labelledby="qrT">
+      <h2 id="qrT">Use your phone as a remote</h2>
+      <p>Scan it with your camera. The phone must be on the same Wi-Fi.</p>
+      <div id="qrArt"></div>
+      <p id="qrUrl"></p>
+      <button class="ghost" id="qrEnd">Close</button>
+    </dialog>
+    <nav class="tabbar" aria-label="Menu">
+      <button class="on" id="goShop">
+        <svg width="24" height="24" aria-hidden="true"><use href="#pad" /></svg>Store</button
+      ><button id="goPick">
+        <svg width="24" height="24" aria-hidden="true"><use href="#up" /></svg>Add</button
+      ><button id="goCon" hidden>
+        <svg width="24" height="24" aria-hidden="true"><use href="#x" /></svg>Frozen</button
+      ><button id="goTips">
+        <svg width="24" height="24" aria-hidden="true"><use href="#idea" /></svg>Start
+      </button>
+    </nav>
+    <div class="drop" id="drop" hidden>
+      <div>
+        <svg width="184" height="162" aria-hidden="true"><use href="#hooray" /></svg>
+      </div>
+      <b>Drop it here</b>
+    </div>
+    <dialog id="edit" aria-labelledby="eTitle">
+      <form class="sheet" id="editForm">
+        <div class="sheet-top">
+          <span class="tile-art" id="eCover"></span>
+          <div>
+            <h2 id="eTitle" translate="no"></h2>
+            <p id="eInfo"></p>
+            <div class="mini">
+              <button type="button" id="eCoverNew">Change cover</button
+              ><button type="button" id="eCoverOld">Undo cover</button>
+            </div>
+          </div>
+          <button type="button" class="round" id="eClose" aria-label="Close" title="Close">
+            <svg width="18" height="18"><use href="#x" /></svg>
+          </button>
+        </div>
+        <fieldset class="field">
+          <legend>On PS4</legend>
+          <div class="seg" id="eShow"></div>
+        </fieldset>
+        <label class="field"><span>Name</span><input id="eName" maxlength="120" /></label>
+        <label class="field"><span>Description</span><textarea id="eDesc" rows="3" maxlength="2000"></textarea></label>
+        <fieldset class="field">
+          <legend>Category</legend>
+          <div class="seg cats" id="eCats"></div>
+        </fieldset>
+        <label class="field"
+          ><span>Number of players</span><input id="ePlayers" maxlength="7" placeholder="1–4" autocomplete="off"
+        /></label>
+        <fieldset class="field">
+          <legend>How well it runs</legend>
+          <div class="seg rate" id="eRate"></div>
+        </fieldset>
+        <p class="err" id="eErr" role="alert" hidden></p>
+        <div class="sheet-end">
+          <button class="cta">Save</button><button type="button" class="ghost" id="eDel">Delete from disk</button>
+        </div>
+        <input type="file" id="coverFile" accept="image/*" hidden />
+      </form>
+    </dialog>
+    <script src="index.js"></script>
+  </body>
+</html>

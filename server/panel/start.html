@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Part of Come2Store, Copyright (C) 2026 Come2play, GPL v3. Look: start.css, code: start.js -->
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0d10" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Come2Start" />
+    <title>Come2Start</title>
+    <script src="lang.js"></script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a2ff3c'/%3E%3Cpath d='M12 9l10 7-10 7z' fill='%230d0d10' stroke='%230d0d10' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="start.css" />
+  </head>
+  <body class="wide">
+    <header class="topbar">
+      <div class="wrap">
+        <a class="wordmark" href="/">COME2<span>START</span></a
+        ><span class="link" id="link" role="status">Looking for PS4</span>
+      </div>
+    </header>
+    <nav class="family" aria-label="Come2">
+      <div class="wrap">
+        <a href="/">Store</a><a href="/start" aria-current="page">Start</a><a href="/control">Control</a
+        ><a href="/files">Files</a><a href="/retro">Retro</a>
+      </div>
+    </nav>
+    <main class="wrap">
+      <section id="work" hidden>
+        <h2 style="margin-top: 0">In progress</h2>
+        <ul class="apps" id="workList"></ul>
+      </section>
+      <section>
+        <h1>What do you want to do on your PS4?</h1>
+        <p class="lead">
+          Pick what you like. I'll download the apps from their authors, create the folders and install everything on
+          your PS4.
+        </p>
+        <div class="goals" id="goals"></div>
+        <div id="offer" hidden>
+          <h2>My suggestions</h2>
+          <ul class="apps" id="offerList"></ul>
+          <button class="cta" id="go">Install on PS4</button>
+          <p id="goNote"></p>
+        </div>
+      </section>
+      <section id="newBox" hidden>
+        <h2>Newer versions</h2>
+        <ul class="apps" id="newList"></ul>
+      </section>
+      <section id="haveBox" hidden>
+        <h2>On your PS4</h2>
+        <p class="lead">
+          Tell me what works. I'll remember it for your firmware, and you can share it with others if you like.
+        </p>
+        <ul class="apps" id="haveList"></ul>
+      </section>
+      <section id="checkBox" hidden>
+        <h2>Console check-up <button class="plain" id="again">Check versions</button></h2>
+        <ul class="check" id="check"></ul>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="alert" hidden></div>
+    <script src="shared.js"></script>
+    <script src="start.js"></script>
+  </body>
+</html>

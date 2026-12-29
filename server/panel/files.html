@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Part of Come2Store, Copyright (C) 2026 Come2play, GPL v3. Look: files.css, code: files.js -->
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0d10" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Come2Files" />
+    <title>Come2Files</title>
+    <script src="lang.js"></script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a2ff3c'/%3E%3Cpath d='M6 9.5h7l2.5 3H26V24H6z' fill='none' stroke='%230d0d10' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="files.css" />
+  </head>
+  <body class="wide">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="folder" viewBox="0 0 24 24">
+        <path d="M3 7a2 2 0 0 1 2-2h4l2.5 3H19a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" />
+      </symbol>
+      <symbol id="file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <path d="M6 3h8l5 5v13H6zM14 3v5h5" />
+      </symbol>
+      <symbol id="usb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <path d="M8 9V3h8v6M6 9h12v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" />
+      </symbol>
+      <symbol
+        id="further"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M9 6l6 6-6 6" />
+      </symbol>
+      <symbol id="more" viewBox="0 0 24 24" fill="currentColor">
+        <circle cx="5" cy="12" r="2" />
+        <circle cx="12" cy="12" r="2" />
+        <circle cx="19" cy="12" r="2" />
+      </symbol>
+    </svg>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="wordmark" href="/">COME2<span>FILES</span></a
+        ><span class="link" id="link" role="status">Looking for PS4</span>
+      </div>
+    </header>
+    <nav class="family" aria-label="Come2">
+      <div class="wrap">
+        <a href="/">Store</a><a href="/start">Start</a><a href="/control">Control</a
+        ><a href="/files" aria-current="page">Files</a><a href="/retro">Retro</a>
+      </div>
+    </nav>
+    <main class="wrap">
+      <section id="jobsBox" hidden>
+        <h2>In progress <button id="jobsClear">Clear</button></h2>
+        <ul id="jobs"></ul>
+      </section>
+      <section id="browse" hidden>
+        <nav class="path" id="path" aria-label="Path" hidden></nav>
+        <h1 id="title">Files on your PS4</h1>
+        <div class="start" id="start" hidden>
+          <button class="cta" id="pick">Upload here</button><button class="ghost" id="pickDir">Upload a folder</button
+          ><button class="ghost" id="mk">New folder</button><button class="ghost carry" id="paste" hidden></button
+          ><button class="ghost" id="drop1" hidden>Cancel</button>
+        </div>
+        <div class="tools" id="tools" hidden>
+          <input
+            id="find"
+            type="search"
+            placeholder="Search this folder"
+            aria-label="Search this folder"
+            autocomplete="off"
+          /><button class="ghost" id="sort"></button><button class="ghost" id="multi">Select</button>
+        </div>
+        <div class="picked" id="picked" hidden>
+          <b id="pickedN"></b><button id="pAll">All</button><button id="pCopy">Copy</button
+          ><button id="pMove">Move</button><button id="pGet">Download</button><button id="pDel">Delete</button
+          ><button id="pEnd">Done</button>
+        </div>
+        <ul class="list" id="list"></ul>
+        <p class="hint" id="hint" hidden></p>
+      </section>
+      <div id="off" class="say" hidden>
+        <div>
+          <svg width="130" height="114"><use href="crew.svg#coffee" /></svg>
+        </div>
+        <b>PS4 is not listening</b>
+        <p>Open Come2Store 1.27 or newer on the console and leave it on screen. Your files will show up here.</p>
+      </div>
+    </main>
+    <input type="file" id="file" multiple hidden /><input type="file" id="dir" webkitdirectory hidden />
+    <dialog id="box" aria-labelledby="boxT">
+      <form method="dialog">
+        <h2 id="boxT"></h2>
+        <p id="boxP"></p>
+        <input
+          id="boxI"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-label="Name"
+          maxlength="200"
+          hidden
+        />
+        <div class="acts" id="boxA"></div>
+      </form>
+    </dialog>
+    <dialog id="look" aria-labelledby="lookT">
+      <h2 id="lookT"></h2>
+      <div id="lookB"></div>
+      <div class="acts"><button class="ghost" id="lookEnd">Close</button></div>
+    </dialog>
+    <div class="drop" id="drop" hidden>Drop to upload to the PS4</div>
+    <div class="toast" id="toast" role="alert" hidden></div>
+    <script src="shared.js"></script>
+    <script src="files.js"></script>
+  </body>
+</html>

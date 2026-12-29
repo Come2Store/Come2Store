@@ -1,0 +1,15 @@
+OUT    := build-desktop
+S      := ../store/src
+SRCS   := src/app.c src/main.c src/remote.c src/usb.c src/video.c src/image.c $(addprefix $(S)/,gfx.c art.c fonts_embed.c ini.c lang.c log.c net.c control.c platform_sdl.c)
+SRCS   := $(wildcard $(SRCS))
+OBJS   := $(addprefix $(OUT)/,$(notdir $(SRCS:.c=.o)))
+FF     := libavformat libavcodec libswscale libswresample libavutil
+CFLAGS += $(shell pkg-config --cflags $(FF)) -std=c11 -D_DEFAULT_SOURCE -O2 -g -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers $(SAN) -include watch_defs.h -Iinclude -Wa,-I../store -I../store/include -isystem ../store/vendor $(shell sdl2-config --cflags)
+LDLIBS += $(shell pkg-config --libs $(FF)) $(shell sdl2-config --libs) -lcurl -lsqlite3 -lm -lpthread -lGL
+VPATH  := src $(S)
+$(OUT)/watch: $(OBJS)
+	$(CC) $(SAN) -o $@ $^ $(LDLIBS)
+	ln -sfn $(abspath ../store/assets) $(OUT)/assets
+$(OUT)/%.o: %.c $(wildcard include/*.h ../store/include/*.h)
+	@mkdir -p $(OUT)
+	$(CC) $(CFLAGS) -c -o $@ $<

@@ -1,0 +1,134 @@
+/* From BTAudio4 (https://github.com/alexutzusoft/btaudio4), Copyright (c) 2026 Alexutzu and XB-01, MIT licence (LICENSE in this folder).
+   What we changed: CHANGES-FROM-BTAUDIO4.md. */
+#ifndef BT_AUDIO_PROTOCOL_H
+#define BT_AUDIO_PROTOCOL_H
+#define BT_DEVICE_LIMIT 32
+struct bt_device { unsigned long address; unsigned cod,services,flags,reserved; char name[96]; };
+struct bt_devices { unsigned count,reserved; struct bt_device items[BT_DEVICE_LIMIT]; };
+/* What the Bluetooth audio link is really doing. A UI must show this, not guess it
+ * from "selected" or "wanted": a selected device may be offline or retrying. */
+#define BT_LINK_IDLE 0       /* nothing requested */
+#define BT_LINK_CONNECTING 1 /* attempt in progress */
+#define BT_LINK_STREAMING 2  /* audio is flowing to the device */
+#define BT_LINK_LOST 3       /* was streaming, link dropped, reconnecting */
+#define BT_LINK_FAILED 4     /* last attempt failed, waiting to retry */
+#define BT_LINK_SEARCHING 5  /* scanning for the selected device */
+#define BTA_PRESET_LOW_LATENCY 0
+#define BTA_PRESET_BALANCED    1
+#define BTA_PRESET_STABILITY   2
+#define BTA_PRESET_COUNT       3
+#define BTA_EQ_MIN_DB          (-12)
+#define BTA_EQ_MAX_DB          12
+#define BTA_BAL_MIN            (-100)
+#define BTA_BAL_MAX            100
+#define BTA_PROFILE_LIMIT      16
+/* OrbisPadButton bitmasks for customizable in-game volume shortcuts. */
+#define BTA_PAD_L3             0x000002u
+#define BTA_PAD_R3             0x000004u
+#define BTA_PAD_OPTIONS        0x000008u
+#define BTA_PAD_UP             0x000010u
+#define BTA_PAD_RIGHT          0x000020u
+#define BTA_PAD_DOWN           0x000040u
+#define BTA_PAD_LEFT           0x000080u
+#define BTA_PAD_L2             0x000100u
+#define BTA_PAD_R2             0x000200u
+#define BTA_PAD_L1             0x000400u
+#define BTA_PAD_R1             0x000800u
+#define BTA_PAD_TRIANGLE       0x001000u
+#define BTA_PAD_CIRCLE         0x002000u
+#define BTA_PAD_CROSS          0x004000u
+#define BTA_PAD_SQUARE         0x008000u
+#define BTA_PAD_TOUCH_PAD      0x100000u
+#define BTA_PAD_ALLOWED        0x10fffeu
+#define BTA_HK_DEFAULT_HOLD    (BTA_PAD_L1|BTA_PAD_R1)
+#define BTA_HK_DEFAULT_UP      BTA_PAD_UP
+#define BTA_HK_DEFAULT_DOWN    BTA_PAD_DOWN
+#define BTA_HK_DEFAULT_MUTE    0u
+#define BTA_HK_DEFAULT_STEP    5
+struct bta_hotkey_cfg {
+ unsigned char enabled;
+ unsigned char notify;
+ unsigned char step;
+ unsigned char pad;
+ unsigned int hold_mask;
+ unsigned int up_btn;
+ unsigned int down_btn;
+ unsigned int mute_btn;
+};
+struct bta_eq_cfg {
+ int bass_db;
+ int mid_db;
+ int treble_db;
+ int balance;
+ unsigned char bass_boost;
+ unsigned char night_mode;
+ unsigned char mono;
+ unsigned char pad;
+};
+static inline int bt_is_audio(const struct bt_device*d){return (d->services&8)||(((d->cod>>8)&31)==4&&!(d->services&0x40));}
+#define BT_CONN_SNAP_LIMIT 8
+struct bt_conn_slot {
+ unsigned long bdaddr;
+ unsigned state,policy,dev_services,dev_flags,dev_cod;
+ unsigned short handle,stream_ok;
+ int min_bp,max_bp;
+ unsigned st_dropped;
+ int st_inflight,st_queued,st_frames,st_bitpool,st_enc_bp;
+};
+struct bt_prep_diag {
+ int rc,skipped;
+ unsigned conn_state,conn_policy,dev_services;
+ unsigned short handle,reserved;
+ int lps_rc,role_rc;
+ int slot_count,pad;
+ struct bt_conn_slot slots[BT_CONN_SNAP_LIMIT];
+};
+struct bt_stream_diag {
+ int rc;
+ unsigned dropped;
+ unsigned ring_drops;
+ int inflight;
+ int queued;
+ unsigned ring_used;
+ unsigned ring_cap;
+ int frames;
+ int rate_idx;
+ int bitpool;
+ int enc_bp;
+ int min_bp;
+ int max_bp;
+ int neg_rate;
+ int neg_ch;
+ int slot_count;
+ struct bt_conn_slot slots[BT_CONN_SNAP_LIMIT];
+};
+struct bt_full_diag {
+ int rc;
+ int slot_count;
+ int target_found;
+ int pad;
+ unsigned long dev_ptr;
+ unsigned long conn_ptr;
+ unsigned long stream_ptr;
+ struct bt_conn_slot slots[BT_CONN_SNAP_LIMIT];
+ unsigned char dev_raw[160];
+ unsigned char conn_hdr[64];
+ unsigned char conn_tail[64];
+ unsigned char stream_cfg[128];
+};
+#define BTA_LAUNCH_MAGIC 0x01434e4c41544255ULL
+struct bta_launch_trace {
+ unsigned long magic;
+ int stage;
+ int rc;
+ unsigned long bytes;
+};
+struct bt_koff;
+int bt_list(struct bt_devices*);
+int bt_prepare(unsigned long address);
+int bt_prepare_diag(unsigned long address, struct bt_prep_diag *diag);
+int bt_stream_tune(unsigned long address, int target_bp, struct bt_stream_diag *diag);
+int bt_stream_peek(unsigned long address, struct bt_stream_diag *diag);
+int bt_full_diag(unsigned long address, struct bt_full_diag *diag);
+const struct bt_koff *bt_koff_info(void);
+#endif

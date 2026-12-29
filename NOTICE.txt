@@ -1,0 +1,105 @@
+Come2Store (formerly Wrzutnia and Come2PS4) for the PS4 is a modified version of PS4-Store (LightningMods), https://github.com/LightningMods/PS4-Store
+Licence: GNU GPL v3 (the LICENSE file). If you pass the package on, pass this source code on too.
+
+Changes: Copyright (C) 2026 Come2play, GNU GPL v3.
+Changes (December 2026): a new interface in the come2play.pl style (src/app.c), English and Polish texts, one server on the home network
+with live refresh, 2:3 covers, resumed downloads, no updater.
+
+Launching games (LncUtil) follows Itemzflow (LightningMods) and FPKGi+ (jw-notes), both GPLv3.
+Based on FPKGi+ by jw-notes - https://github.com/jw-notes
+The characters (assets/img, server/panel/crew.svg, the pages and docs/images): Copyright (C) 2026 Come2play, who drew them and made come2play.pl.
+They may be passed on and changed together with the program under the same licence as the program (GNU GPL v3), keeping the credit.
+No rights to the Come2play, Come2Store and other Come2 names and branding are granted (GPL v3, section 7e).
+
+Components: libcurl, PolarSSL, SQLite, zlib, inih, log.c, stb_truetype, stb_image, minimp3 (lieff, CC0), musl and libc++ from OpenOrbis, orbisGl and orbisPad (bigboss, orbisdev).
+Their licence texts: THIRD-PARTY-LICENSES.txt.
+Media/jb.prx: unchanged from PS4-Store, source at https://github.com/LightningMods/PS4-Store (Store-Loader/Jailbreak PRX), based on
+libjbc (https://github.com/sleirsgoevy/ps4-libjbc), whose author stated no licence.
+Headphone icon on the remote page: Tabler Icons (MIT).
+Music in the menu (apps/store/assets/music.mp3): "Elevator Music 2" by Alex McCulloch (Pro Sensory), CC0 1.0,
+https://opengameart.org/content/elevator-music-2. Changed: the pause at the end is filled in so that it plays in a loop, saved as MP3.
+Fonts: Outfit and Noto Sans JP (SIL Open Font License, assets/fonts/OFL-Outfit.txt).
+
+Every file taken from another project, changed or not, says so in its first line.
+
+Building: Linux, clang and lld, OpenOrbis PS4 Toolchain (LightningMods release v0.50001) and zlib, polarssl and curl
+from github.com/bucanero/oosdk_libraries; then: export OO_PS4_TOOLCHAIN=... && make
+Preview on a computer: make -f Makefile.desktop
+
+listen (Come2Listen): a modified BTAudio4 3.1.0 (https://github.com/alexutzusoft/btaudio4), changes in listen/CHANGES-FROM-BTAUDIO4.md.
+rescue/rescue.c: the way it starts follows the same program.
+
+MIT License
+
+Copyright (c) 2026 Alexutzu
+Copyright (c) 2026 XB-01 (original creator of ps4-bt-audio foundation)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+src/platform_ps4.c, plat_as_root: commands of the GoldHEN SDK (https://github.com/GoldHEN/GoldHEN_Plugins_SDK).
+
+MIT License
+
+Copyright (c) 2022 GoldHEN
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+watch (Come2Watch): playback with FFmpeg 7.1.1 (LGPL 2.1 or later, https://github.com/FFmpeg/FFmpeg, tag n7.1.1, source unchanged),
+built with tools/build-ffmpeg.sh. Thread layout, seeking and build settings follow OrbisMozi (https://github.com/goph-R/OrbisMozi).
+
+MIT License
+
+Copyright (c) 2026 goph-R
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+cacert.pem (apps/store/assets): Mozilla's list of certificate authorities, taken from the certifi package,
+https://github.com/certifi/python-certifi, Mozilla Public License 2.0, https://mozilla.org/MPL/2.0/. Unchanged.

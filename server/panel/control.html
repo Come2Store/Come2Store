@@ -1,0 +1,337 @@
+<!doctype html>
+<!-- Part of Come2Store, Copyright (C) 2026 Come2play, GPL v3. Look: control.css, code: control.js -->
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0d10" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Come2Control" />
+    <title>Come2Control</title>
+    <script src="lang.js"></script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a2ff3c'/%3E%3Cpath d='M12 9.5v13l10-6.5z' fill='%230d0d10' stroke='%230d0d10' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="control.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="3" />
+        <path d="M10 9v6l5-3z" fill="currentColor" />
+      </symbol>
+      <symbol
+        id="controller"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 4v16M4 12h16" />
+        <circle cx="12" cy="12" r="9" />
+      </symbol>
+      <symbol
+        id="ears"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+        <rect x="3" y="14" width="4" height="6" rx="2" />
+        <rect x="17" y="14" width="4" height="6" rx="2" />
+      </symbol>
+      <symbol id="tiles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <rect x="4" y="4" width="6" height="6" rx="1.5" />
+        <rect x="14" y="4" width="6" height="6" rx="1.5" />
+        <rect x="4" y="14" width="6" height="6" rx="1.5" />
+        <rect x="14" y="14" width="6" height="6" rx="1.5" />
+      </symbol>
+      <symbol
+        id="speaker"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4 10v4h4l5 4V6L8 10zM17 9a4 4 0 0 1 0 6" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          d="M8 5.5v13L18.5 12z"
+          fill="currentColor"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol
+        id="rotate"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="3" y="11" width="18" height="10" rx="2.5" />
+        <path d="M8 7.5V6a3 3 0 0 1 3-3h5M13.5 .8 16 3l-2.5 2.2" />
+      </symbol>
+      <symbol id="stop" viewBox="0 0 24 24">
+        <path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+      </symbol>
+    </svg>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="wordmark" href="/">COME2<span>CONTROL</span></a
+        ><span class="link" id="link" role="status">Looking for PS4</span>
+      </div>
+    </header>
+    <nav class="family" aria-label="Come2">
+      <div class="wrap">
+        <a href="/">Store</a><a href="/start">Start</a><a href="/control" aria-current="page">Control</a
+        ><a href="/files">Files</a><a href="/retro">Retro</a>
+      </div>
+    </nav>
+    <main class="wrap">
+      <section id="t-film">
+        <div id="now" hidden>
+          <div>
+            <h1 id="title"></h1>
+            <p class="sub" id="note"></p>
+            <input type="range" id="time" min="0" max="1" step="1" value="0" aria-label="Position in the movie" />
+            <div class="times">
+              <span id="at">0:00</span><span><span class="loudT">Volume </span><b id="loud"></b></span
+              ><span id="len"></span>
+            </div>
+            <div class="set" style="margin-top: 14px">
+              <button class="ghost" data-c="seek -300" aria-label="Back 5 minutes">−5 min</button
+              ><button class="ghost" data-c="audio">Audio</button><button class="ghost" data-c="subs">Subtitles</button
+              ><button class="ghost" data-c="seek 300" aria-label="Forward 5 minutes">+5 min</button
+              ><button class="ghost wide3" data-c="stop" data-any>Stop</button
+              ><button class="ghost wide3" id="epNext" data-c="next" data-any>Next</button
+              ><button class="ghost wide3" id="moreGo" data-any>More</button>
+            </div>
+          </div>
+          <div class="disc">
+            <button class="n" data-v="5" aria-label="Louder">
+              <svg width="28" height="28" viewBox="0 0 24 24">
+                <path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+              </svg></button
+            ><button class="w" data-c="seek -10" aria-label="Back 10 seconds">
+              <span>−10<small> s</small></span></button
+            ><button class="e" data-c="seek 10" aria-label="Forward 10 seconds">
+              <span>+10<small> s</small></span></button
+            ><button class="s" data-v="-5" aria-label="Quieter">
+              <svg width="28" height="28" viewBox="0 0 24 24">
+                <path d="M6 12h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+              </svg></button
+            ><button class="mid" id="pp" data-c="pause"></button>
+          </div>
+        </div>
+        <div id="next" hidden style="margin-block: auto">
+          <p class="sub" id="nextT"></p>
+          <h1 id="nextN" translate="no"></h1>
+          <button class="cta" data-c="next" style="width: 100%; margin-top: 22px">Play now</button
+          ><button class="ghost" data-c="stop" style="width: 100%; margin-top: 10px">Not now</button>
+        </div>
+        <div id="pick" hidden>
+          <h1>What are we watching?</h1>
+          <div id="films" style="margin-top: 22px"></div>
+        </div>
+      </section>
+      <section id="t-pad" hidden>
+        <div class="pad">
+          <div class="bumpers">
+            <button class="key" data-k="L1">L1</button><button class="key" data-k="OPT">OPTIONS</button
+            ><button class="key" data-k="R1">R1</button>
+          </div>
+          <div class="disc">
+            <button class="n" data-k="U" aria-label="Up">
+              <svg width="26" height="26" viewBox="0 0 24 24">
+                <path
+                  d="M6 15l6-6 6 6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg></button
+            ><button class="w" data-k="L" aria-label="Left">
+              <svg width="26" height="26" viewBox="0 0 24 24">
+                <path
+                  d="M15 6l-6 6 6 6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg></button
+            ><button class="e" data-k="R" aria-label="Right">
+              <svg width="26" height="26" viewBox="0 0 24 24">
+                <path
+                  d="M9 6l6 6-6 6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg></button
+            ><button class="s" data-k="D" aria-label="Down">
+              <svg width="26" height="26" viewBox="0 0 24 24">
+                <path
+                  d="M6 9l6 6 6-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg></button
+            ><button class="mid" data-k="X" aria-label="Cross, select">
+              <svg width="34" height="34" viewBox="0 0 24 24">
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+          <div class="face">
+            <button class="key q" data-k="S" aria-label="Square">
+              <svg width="26" height="26" viewBox="0 0 24 24">
+                <rect
+                  x="5"
+                  y="5"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                />
+              </svg></button
+            ><button class="key t" data-k="T" aria-label="Triangle">
+              <svg width="26" height="26" viewBox="0 0 24 24">
+                <path d="M12 5l8 14H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+              </svg></button
+            ><button class="key x" data-k="X" aria-label="Cross">
+              <svg width="26" height="26" viewBox="0 0 24 24">
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg></button
+            ><button class="key o" data-k="O" aria-label="Circle, back">
+              <svg width="26" height="26" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2.2" />
+              </svg>
+            </button>
+          </div>
+          <p class="sub">Works in Come2Store and Come2Watch. In games, use your controller.</p>
+        </div>
+      </section>
+      <section id="t-ears" hidden>
+        <div id="hp" hidden>
+          <div>
+            <h1 id="hpName"></h1>
+            <p class="sub" id="hpState" role="status"></p>
+            <button class="cta" id="hpGo" style="width: 100%; margin-top: 18px"></button>
+            <label class="vol"
+              ><svg width="24" height="24"><use href="#speaker" /></svg
+              ><input type="range" id="hpVol" min="0" max="100" step="5" aria-label="Headphone volume" /><b
+                id="hpVolN"
+              ></b
+            ></label>
+            <div class="three" style="margin-top: 14px">
+              <button class="ghost" id="hpBass">Bass boost</button><button class="ghost" id="hpNight">Night mode</button
+              ><button class="ghost" id="hpTv">TV too</button>
+            </div>
+            <button class="ghost" id="hpQuiet" style="width: 100%; margin-top: 8px"></button>
+          </div>
+          <div>
+            <h2>Your headphones</h2>
+            <ul class="rows" id="hpList"></ul>
+            <button class="ghost" id="hpScan" style="width: 100%; margin-top: 18px"></button
+            ><button class="ghost" id="hpSwap" style="width: 100%; margin-top: 8px" hidden>
+              Replace BTAudio4 with Come2Listen
+            </button>
+          </div>
+        </div>
+        <div id="hpSay" class="say" hidden>
+          <div>
+            <svg width="130" height="114"><use href="crew.svg#thinking" /></svg>
+          </div>
+          <b id="hpSayT"></b>
+          <p id="hpErr"></p>
+          <button class="cta" id="hpOn" style="margin-top: 20px" hidden>Turn on Come2Listen</button>
+        </div>
+      </section>
+      <section id="t-app" hidden>
+        <h1>Open on the PS4</h1>
+        <p class="sub">Whatever is running now will be closed.</p>
+        <ul class="rows" id="apps" style="margin-top: 14px"></ul>
+        <h2>Come2Rescue</h2>
+        <p class="sub" id="resc"></p>
+        <button class="ghost" data-rescue style="width: 100%; margin-top: 14px">Close the frozen app</button>
+      </section>
+      <div id="off" class="say" hidden>
+        <div>
+          <svg width="130" height="114"><use href="crew.svg#coffee" /></svg>
+        </div>
+        <b>PS4 is not listening</b>
+        <p>Open Come2Store or Come2Watch on the console. Come2Control will connect by itself.</p>
+        <button class="ghost" data-rescue style="padding: 0 20px">Something frozen? Close it</button>
+      </div>
+    </main>
+    <nav class="tabbar" aria-label="Come2Control">
+      <div role="tablist" style="display: contents">
+        <button role="tab" data-t="film">
+          <svg width="24" height="24"><use href="#film" /></svg>Movie</button
+        ><button role="tab" data-t="pad">
+          <svg width="24" height="24"><use href="#controller" /></svg>Buttons</button
+        ><button role="tab" data-t="ears">
+          <svg width="24" height="24"><use href="#ears" /></svg>Headphones</button
+        ><button role="tab" data-t="app">
+          <svg width="24" height="24"><use href="#tiles" /></svg>Apps
+        </button>
+      </div>
+      <button id="turn" hidden>
+        <svg width="24" height="24"><use href="#rotate" /></svg>Rotate
+      </button>
+    </nav>
+    <dialog id="more" aria-labelledby="moreT">
+      <h2 id="moreT">Movie settings</h2>
+      <label class="vol"
+        ><svg width="24" height="24"><use href="#speaker" /></svg
+        ><input type="range" id="vol" min="0" max="200" step="5" aria-label="Movie volume" /><b id="volN"></b
+      ></label>
+      <div class="tune">
+        <div>Subtitle timing<small id="subsN"></small></div>
+        <button class="ghost" data-c="shift -5" aria-label="Subtitles half a second earlier">−</button
+        ><button class="ghost" data-c="shift 5" aria-label="Subtitles half a second later">+</button>
+      </div>
+      <div class="tune">
+        <div>Headphone delay<small id="syncN"></small></div>
+        <button class="ghost" id="syncL" aria-label="50 milliseconds less">−</button
+        ><button class="ghost" id="syncM" aria-label="50 milliseconds more">+</button>
+      </div>
+      <p class="sub" style="font-size: 15px; margin: 0 0 6px">
+        Do lips move before you hear the voice? Add a little at a time until it matches.
+      </p>
+      <button class="ghost" data-c="size">Subtitle size</button
+      ><button class="ghost" id="epPrev" data-c="previous" data-any>Previous episode</button
+      ><button class="cta" id="moreEnd" style="width: 100%; margin-top: 14px">Done</button>
+    </dialog>
+    <div class="toast" id="toast" role="alert" hidden></div>
+    <script src="shared.js"></script>
+    <script src="control.js"></script>
+  </body>
+</html>

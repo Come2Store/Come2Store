@@ -1,0 +1,25 @@
+# Preview on a computer (Linux/macOS): the same interface, controlled from the keyboard
+#   make -f Makefile.desktop && STORE_CDN=http://127.0.0.1:8787 ./build-desktop/store
+OUT    := build-desktop
+SRCS   := $(filter-out src/platform_ps4.c,$(wildcard src/*.c))
+OBJS   := $(patsubst src/%.c,$(OUT)/%.o,$(SRCS))
+CFLAGS += -std=c11 -D_DEFAULT_SOURCE -O2 -g -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Iinclude -isystem vendor $(shell sdl2-config --cflags)
+LDLIBS += $(shell sdl2-config --libs) -lcurl -lsqlite3 -lm -lpthread -lGL
+all: $(OUT)/store
+$(OUT)/store: $(OBJS)
+	$(CC) -o $@ $^ $(LDLIBS)
+	ln -sfn ../assets $(OUT)/assets
+$(OUT)/%.o: src/%.c $(wildcard include/*.h)
+	@mkdir -p $(OUT)
+	$(CC) $(CFLAGS) -c -o $@ $<
+$(OUT)/update.o: include/rescue_bin.h include/listen_bin.h
+include/%_bin.h: ../../server/%.bin
+	python3 -c "b=open('$<','rb').read();print('/* Made by the Makefile from server/$*.bin. Do not change by hand. */\nstatic const unsigned char %s_BIN[%d] = {%s};' % ('$*'.upper(), len(b), ','.join(map(str,b))))" > $@
+
+$(OUT)/solo.o: include/applist.h
+include/applist.h: ../../server/start.json applist.py
+	python3 applist.py $< > $@
+
+clean:
+	rm -rf $(OUT)
+.PHONY: all clean

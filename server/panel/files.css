@@ -1,0 +1,293 @@
+/* Part of Come2Store, Copyright (C) 2026 Come2play, GPL v3. */
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 4px;
+  margin: 0 -8px 10px;
+}
+.path button {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-size: 15px;
+  font-weight: 600;
+}
+.path button:hover {
+  color: var(--text);
+}
+.path svg {
+  color: var(--text-3);
+}
+.start {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 8px;
+}
+.start .cta {
+  min-height: 52px;
+}
+.start .carry {
+  border-color: var(--accent);
+}
+.list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.list li {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
+}
+.list .name {
+  flex: 1;
+  min-width: 0;
+  min-height: 60px;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 700;
+}
+.list .name b {
+  font-weight: inherit;
+  overflow-wrap: anywhere;
+}
+.list .name small {
+  display: block;
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 400;
+}
+.list .name svg {
+  color: var(--text-3);
+}
+.list .dir svg {
+  color: var(--accent);
+}
+.list .name:hover b {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+.list .more {
+  flex: none;
+  width: 52px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  display: grid;
+  place-items: center;
+}
+.list .more:hover {
+  color: var(--text);
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.tools input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: transparent;
+  font-size: 16px;
+}
+.tools input:focus {
+  border-color: var(--accent);
+  outline: 0;
+}
+.tools input::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+.tools .ghost {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.picked {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--text);
+  color: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.picked b {
+  flex: 1 1 100px;
+}
+.picked button {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 700;
+}
+.picked button:hover {
+  background: rgba(13, 13, 16, 0.1);
+}
+.list .tick {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--line-strong);
+  border-radius: 7px;
+}
+.list .on .tick {
+  border-color: var(--accent);
+  background: var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d10' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")
+    center / 18px no-repeat;
+}
+.room {
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+.room i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.list .name > span {
+  flex: 1;
+  min-width: 0;
+}
+#look {
+  width: min(980px, 100vw - 24px);
+  max-height: calc(100dvh - 24px);
+}
+#look img {
+  display: block;
+  max-width: 100%;
+  max-height: 68dvh;
+  margin: 16px auto 0;
+  border-radius: 8px;
+}
+#look pre {
+  max-height: 62dvh;
+  margin: 16px 0 0;
+  padding: 14px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-raised);
+  font:
+    13px/1.5 ui-monospace,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.say {
+  padding-block: 40px;
+}
+.hint {
+  margin-top: 18px;
+  color: var(--text-2);
+}
+dialog {
+  width: min(440px, 100vw);
+  max-width: none;
+  padding: 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--text);
+}
+dialog::backdrop {
+  background: rgba(5, 5, 7, 0.72);
+}
+dialog h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 20px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+dialog p {
+  margin-top: 6px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+dialog .acts {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+dialog .sure {
+  background: var(--catch);
+  border-color: var(--catch);
+  color: var(--bg);
+}
+dialog input {
+  width: 100%;
+  height: 52px;
+  margin-top: 18px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: transparent;
+  font-size: 16px;
+}
+dialog input:focus {
+  border-color: var(--accent);
+  outline: 0;
+}
+@media (max-width: 640px) {
+  dialog {
+    margin: auto 0 0;
+    border-width: 1px 0 0;
+    border-radius: 20px 20px 0 0;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  .start .cta {
+    flex: 1 1 100%;
+  }
+  .start .ghost {
+    flex: 1;
+  }
+}
+.drop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-content: center;
+  background: var(--bg);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+  padding: 20px;
+  pointer-events: none;
+}
